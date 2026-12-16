@@ -26,20 +26,7 @@ Tools & Technologies
 • Windows 10 Pro (CLIENT01) — End-user workstation for ticket submission & testing
 
 🏗 Lab Architecture & Network Topology
-
-VMware NAT Virtual Network (192.168.198.0/24 | Gateway: 192.168.198.2)
-│
-├── DC01 — Windows Server (192.168.198.10)
-│   └── Active Directory (homelab.local) + DNS + LDAP (TCP 389)
-│
-├── TICKET01 — Ubuntu Server (192.168.198.130)
-│   ├── Docker Container: osticket_web (Port 8080)
-│   └── Docker Container: osticket_db (MariaDB 10.6)
-│
-└── CLIENT01 — Windows 10 Pro (192.168.198.133)
-    └── End-User Browser Portal & Technician Admin Console
-
-STEP 1: Active Directory Structure & Staff Provisioning (DC01)
+<img width="640" height="319" alt="image" src="https://github.com/user-attachments/assets/34dbc8f1-c9ea-4b0f-aeb7-9c6430e2844e" />
 
 
 Purpose
@@ -52,7 +39,7 @@ Actions
 2. Created dedicated Organizational Units: Board_Office, School_Staff, and IT_Support.
 3. Provisioned end-user accounts (m.smith — Mary Smith) and IT technician accounts (s.dhungana).
 📸
-Active Directory Users and Computers — Organizational Units and Staff Accounts
+<img width="952" height="833" alt="image" src="https://github.com/user-attachments/assets/c4a6c7c5-7a0f-45ff-8836-e134d6bcf327" />
 
 STEP 2: Containerized osTicket Deployment (TICKET01)
 
@@ -67,7 +54,7 @@ Actions
 2. Created docker-compose.yml pairing campbellsoftwaresolutions/osticket:latest (mapped to port 8080) with mariadb:10.6.
 3. Launched containers via sudo docker-compose up -d and verified container health with sudo docker ps.
 📸
-Ubuntu Server — osTicket Web and MariaDB Containers Active
+<img width="1109" height="792" alt="image" src="https://github.com/user-attachments/assets/3e227e31-bce8-4151-ab18-ab0d7e72dfe8" />
 
 STEP 3: Active Directory LDAP Integration
 
@@ -82,7 +69,7 @@ Actions
 2. Configured the LDAP instance pointing to DC01 (192.168.198.10) with Search Base DC=homelab,DC=local and schema Microsoft Active Directory.
 3. Enabled both Staff Authentication and Client Authentication and verified successful binding.
 📸
-osTicket Admin Panel — Active Directory LDAP Plugin Configuration Verified
+<img width="792" height="859" alt="image" src="https://github.com/user-attachments/assets/79d940a1-2898-4045-9076-a3f8c16f2d72" />
 
 STEP 4: Support Departments & SLA Configuration
 
@@ -98,7 +85,7 @@ Actions
 	• Priority 2 — Standard Request: 24-hour response target
 2. Configured specialized Departments under Agents -> Departments (Classroom & Hardware Support, Account & Network Access) and linked them to their respective SLA plans.
 📸
-Support Departments & SLA Response Timers
+<img width="956" height="593" alt="image" src="https://github.com/user-attachments/assets/36d1ef30-5bfd-438a-bd71-43619c488f1f" />
 
 STEP 5: Simulated End-to-End Ticket Triage & Resolution (CLIENT01)
 
@@ -119,13 +106,14 @@ Simulated Support Scenarios
 	• Reported Issue: Office laser printer showing Offline with stalled print jobs in queue.
 	• Resolution: Verified printer IP reachability, cleared corrupted spool files, restarted Print Spooler service, and confirmed test page output.
 📸
-Agent Control Panel — Open Ticket Queue & Triage Dashboard
+<img width="1461" height="687" alt="image" src="https://github.com/user-attachments/assets/6abd78dc-7aba-4bf4-8c78-99ce4bd9a095" />
 
 Technical Documentation vs. End-User Communication
 
 Each resolved ticket separates detailed technical root-cause notes (Internal Notes) for the IT team from clear, jargon-free updates (Post Reply) for non-technical end users.
 📸
-Closed Ticket Thread — Internal Technical Notes and Plain-English End-User Reply
+<img width="1048" height="919" alt="image" src="https://github.com/user-attachments/assets/189882d7-9424-4a50-a88f-b7f1a8251c15" />
+
 
 Troubleshooting Notes
 
