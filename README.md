@@ -128,7 +128,7 @@ After completing this project, I have strengthened my hands-on skills in:
 3. Managing ticket queues, priorities, and SLA escalation workflows
 4. Documenting technical root causes while communicating clearly and empathetically with non-technical staff
 
-##Author
+**Author**
 
 Sandip Dhungana
 • Diploma: Computer Systems Technician – Networking (Centennial College)
