@@ -115,7 +115,7 @@ Each resolved ticket separates detailed technical root-cause notes (Internal Not
 <img width="1048" height="919" alt="image" src="https://github.com/user-attachments/assets/189882d7-9424-4a50-a88f-b7f1a8251c15" />
 
 
-Troubleshooting Notes
+ Troubleshooting Notes
 
 • ICMP Firewall Blocking: Enabled inbound ICMPv4-In rules on Windows Server so Ubuntu could verify network reachability via ping before configuring LDAP.
 • Cross-Platform DNS Resolution: Configured Ubuntu /etc/resolv.conf to query 192.168.198.10 first so homelab.local resolved reliably for LDAP queries.
@@ -123,7 +123,7 @@ Troubleshooting Notes
 
 Learning Outcomes
 
-After completing this project, I have strengthened my hands-on skills in:
+ After completing this project, I have strengthened my hands-on skills in:
 • Deploying and maintaining containerized web applications (osTicket + MariaDB) on Linux
 • Integrating Linux-hosted services with Windows Server Active Directory via LDAP and DNS
 • Managing ticket queues, priorities, and SLA escalation workflows
