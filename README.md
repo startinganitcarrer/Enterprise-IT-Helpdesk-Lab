@@ -127,7 +127,7 @@ After completing this project, I have strengthened my hands-on skills in:
 • Deploying and maintaining containerized web applications (osTicket + MariaDB) on Linux
 • Integrating Linux-hosted services with Windows Server Active Directory via LDAP and DNS
 • Managing ticket queues, priorities, and SLA escalation workflows
-• Documenting technical root causes while communicating clearly and empathetically with non-technical staff
+•Documenting technical root causes while communicating clearly and empathetically with non-technical staff
 
 Author
 
