@@ -1,0 +1,33 @@
+services:
+db:
+image: mariadb:10.6
+container_name: osticket_db
+restart: always
+environment:
+MYSQL_ROOT_PASSWORD: ChangeMeRootPassword123!
+MYSQL_DATABASE: osticket
+MYSQL_USER: ostuser
+MYSQL_PASSWORD: ChangeMeOsTicketPassword123!
+volumes:
+- db_data:/var/lib/mysql
+osticket:
+image: campbellsoftwaresolutions/osticket:latest
+container_name: osticket_web
+restart: always
+ports:
+- "8080:80"
+environment:
+MYSQL_HOST: db
+MYSQL_DATABASE: osticket
+MYSQL_USER: ostuser
+MYSQL_PASSWORD: ChangeMeOsTicketPassword123!
+ADMIN_EMAIL: admin@homelab.local
+ADMIN_FIRSTNAME: Sandip
+ADMIN_LASTNAME: Dhungana
+ADMIN_USERNAME: sdhungana
+ADMIN_PASSWORD: ChangeMeAdminPassword123!
+INSTALL_SECRET: ChangeMeSecretKey123!
+depends_on:
+- db
+volumes:
+db_data:
