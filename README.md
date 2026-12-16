@@ -6,16 +6,16 @@ End-to-end IT help desk and ticketing system integrating osTicket (Ubuntu Docker
 
 **Objective**
 
-• To design, deploy, and document an end-to-end enterprise IT Help Desk & Ticketing System integrating osTicket (hosted via Docker on Ubuntu Server) with Windows Server Active Directory via LDAP.
-• This lab mirrors multi-site IT support operations—including centralized identity authentication, SLA-driven ticket triage, classroom and office hardware troubleshooting, and clear communication with non-technical end users.
+- To design, deploy, and document an end-to-end enterprise IT Help Desk & Ticketing System integrating osTicket (hosted via Docker on Ubuntu Server) with Windows Server Active Directory via LDAP.
+- This lab mirrors multi-site IT support operations—including centralized identity authentication, SLA-driven ticket triage, classroom and office hardware troubleshooting, and clear communication with non-technical end users.
 
 **Skills Demonstrated**
 
-• Help desk deployment & containerized administration (Docker / MariaDB)
-• Active Directory LDAP authentication & cross-platform DNS integration
-• Support department routing & Service Level Agreement (SLA) management
-• Multi-site endpoint, classroom technology, and peripheral troubleshooting
-• Technical root-cause documentation & customer-focused end-user communication
+- Help desk deployment & containerized administration (Docker / MariaDB)
+- Active Directory LDAP authentication & cross-platform DNS integration
+- Support department routing & Service Level Agreement (SLA) management
+- Multi-site endpoint, classroom technology, and peripheral troubleshooting
+- Technical root-cause documentation & customer-focused end-user communication
 
 **Tools & Technologies**
 
@@ -29,11 +29,11 @@ End-to-end IT help desk and ticketing system integrating osTicket (Ubuntu Docker
 <img width="640" height="319" alt="image" src="https://github.com/user-attachments/assets/34dbc8f1-c9ea-4b0f-aeb7-9c6430e2844e" />
 
 
-Purpose
+**Purpose**
 
 Organize Active Directory Users and Computers (ADUC) into structured Organizational Units to reflect multi-site staff and IT support roles.
 
-Actions
+**Actions**
 
 1. Promoted DC01 (192.168.198.10) as the Domain Controller for homelab.local.
 2. Created dedicated Organizational Units: Board_Office, School_Staff, and IT_Support.
@@ -44,11 +44,11 @@ Actions
 STEP 2: Containerized osTicket Deployment (TICKET01)
 
 
-Purpose
+**Purpose**
 
 Deploy osTicket and MariaDB in isolated Docker containers on Ubuntu Server for reliable, reproducible service management.
 
-Actions
+**Actions**
 
 1. Configured Ubuntu DNS (192.168.198.10) and verified name resolution to homelab.local using nslookup.
 2. Created docker-compose.yml pairing campbellsoftwaresolutions/osticket:latest (mapped to port 8080) with mariadb:10.6.
@@ -59,11 +59,11 @@ Actions
 **STEP 3: Active Directory LDAP Integration**
 
 
-Purpose
+**Purpose**
 
 Enable domain staff to authenticate into the help desk portal using their existing Windows Active Directory credentials.
 
-Actions
+**Actions**
 
 1. Installed and activated the LDAP Authentication and Lookup plugin inside the osTicket Admin Panel.
 2. Configured the LDAP instance pointing to DC01 (192.168.198.10) with Search Base DC=homelab,DC=local and schema Microsoft Active Directory.
@@ -71,14 +71,14 @@ Actions
 📸
 <img width="792" height="859" alt="image" src="https://github.com/user-attachments/assets/79d940a1-2898-4045-9076-a3f8c16f2d72" />
 
-STEP 4: Support Departments & SLA Configuration
+**STEP 4: Support Departments & SLA Configuration**
 
 
-Purpose
+**Purpose**
 
 Establish structured ticket routing and priority response targets to ensure critical classroom and operational outages are handled promptly.
 
-Actions
+**Actions**
 
 1. Created priority-based SLA Plans:
 	• Priority 1 — Classroom Outage: 2-hour response target
@@ -87,10 +87,10 @@ Actions
 📸
 <img width="956" height="593" alt="image" src="https://github.com/user-attachments/assets/36d1ef30-5bfd-438a-bd71-43619c488f1f" />
 
-STEP 5: Simulated End-to-End Ticket Triage & Resolution (CLIENT01)
+**STEP 5: Simulated End-to-End Ticket Triage & Resolution (CLIENT01)**
 
 
-Purpose
+**Purpose**
 
 Validate LDAP client single sign-on from CLIENT01 (192.168.198.133) and demonstrate end-to-end ticket triage, technical documentation, and user-friendly communication.
 
@@ -116,17 +116,17 @@ Each resolved ticket separates detailed technical root-cause notes (Internal Not
 
 **Troubleshooting Notes**
 
-1. ICMP Firewall Blocking: Enabled inbound ICMPv4-In rules on Windows Server so Ubuntu could verify network reachability via ping before configuring LDAP.
-2. Cross-Platform DNS Resolution: Configured Ubuntu /etc/resolv.conf to query 192.168.198.10 first so homelab.local resolved reliably for LDAP queries.
-3. Portal Separation: Distinguished between the Client Support Center (:8080) for LDAP end-user sign-in and the Staff Control Panel (:8080/scp) for technician triage.
+- ICMP Firewall Blocking: Enabled inbound ICMPv4-In rules on Windows Server so Ubuntu could verify network reachability via ping before configuring LDAP.
+- Cross-Platform DNS Resolution: Configured Ubuntu /etc/resolv.conf to query 192.168.198.10 first so homelab.local resolved reliably for LDAP queries.
+- Portal Separation: Distinguished between the Client Support Center (:8080) for LDAP end-user sign-in and the Staff Control Panel (:8080/scp) for technician triage.
 
 **Learning Outcomes**
 
 After completing this project, I have strengthened my hands-on skills in:
-1. Deploying and maintaining containerized web applications (osTicket + MariaDB) on Linux
-2. Integrating Linux-hosted services with Windows Server Active Directory via LDAP and DNS
-3. Managing ticket queues, priorities, and SLA escalation workflows
-4. Documenting technical root causes while communicating clearly and empathetically with non-technical staff
+- Deploying and maintaining containerized web applications (osTicket + MariaDB) on Linux
+- Integrating Linux-hosted services with Windows Server Active Directory via LDAP and DNS
+- Managing ticket queues, priorities, and SLA escalation workflows
+- Documenting technical root causes while communicating clearly and empathetically with non-technical staff
 
 **Author**
 
