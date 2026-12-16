@@ -4,12 +4,12 @@ End-to-end IT help desk and ticketing system integrating osTicket (Ubuntu Docker
 
 
 
-Objective
+**Objective**
 
 • To design, deploy, and document an end-to-end enterprise IT Help Desk & Ticketing System integrating osTicket (hosted via Docker on Ubuntu Server) with Windows Server Active Directory via LDAP.
 • This lab mirrors multi-site IT support operations—including centralized identity authentication, SLA-driven ticket triage, classroom and office hardware troubleshooting, and clear communication with non-technical end users.
 
-Skills Demonstrated
+**Skills Demonstrated**
 
 • Help desk deployment & containerized administration (Docker / MariaDB)
 • Active Directory LDAP authentication & cross-platform DNS integration
@@ -17,7 +17,7 @@ Skills Demonstrated
 • Multi-site endpoint, classroom technology, and peripheral troubleshooting
 • Technical root-cause documentation & customer-focused end-user communication
 
-Tools & Technologies
+**Tools & Technologies**
 
 • VMware Workstation (Internal NAT Virtual Network 192.168.198.0/24)
 • Windows Server (DC01) — Active Directory Domain Services (AD DS) & DNS
@@ -25,7 +25,7 @@ Tools & Technologies
 • osTicket & MariaDB — Open-source ticketing platform & relational database
 • Windows 10 Pro (CLIENT01) — End-user workstation for ticket submission & testing
 
-🏗 Lab Architecture & Network Topology
+**🏗 Lab Architecture & Network Topology**
 <img width="640" height="319" alt="image" src="https://github.com/user-attachments/assets/34dbc8f1-c9ea-4b0f-aeb7-9c6430e2844e" />
 
 
@@ -56,7 +56,7 @@ Actions
 📸
 <img width="1109" height="792" alt="image" src="https://github.com/user-attachments/assets/3e227e31-bce8-4151-ab18-ab0d7e72dfe8" />
 
-STEP 3: Active Directory LDAP Integration
+**STEP 3: Active Directory LDAP Integration**
 
 
 Purpose
@@ -94,7 +94,7 @@ Purpose
 
 Validate LDAP client single sign-on from CLIENT01 (192.168.198.133) and demonstrate end-to-end ticket triage, technical documentation, and user-friendly communication.
 
-Simulated Support Scenarios
+**Simulated Support Scenarios**
 
 1. Ticket #1 — Classroom Interactive Display "No Signal" (Hardware/Classroom Tech):
 	• Reported Issue: Teacher (m.smith) reported "No Signal" on Room 204 smartboard when connecting laptop via HDMI.
@@ -114,13 +114,13 @@ Each resolved ticket separates detailed technical root-cause notes (Internal Not
 📸
 <img width="1048" height="919" alt="image" src="https://github.com/user-attachments/assets/189882d7-9424-4a50-a88f-b7f1a8251c15" />
 
-##Troubleshooting Notes
+**Troubleshooting Notes**
 
 1. ICMP Firewall Blocking: Enabled inbound ICMPv4-In rules on Windows Server so Ubuntu could verify network reachability via ping before configuring LDAP.
 2. Cross-Platform DNS Resolution: Configured Ubuntu /etc/resolv.conf to query 192.168.198.10 first so homelab.local resolved reliably for LDAP queries.
 3. Portal Separation: Distinguished between the Client Support Center (:8080) for LDAP end-user sign-in and the Staff Control Panel (:8080/scp) for technician triage.
 
-##Learning Outcomes
+**Learning Outcomes**
 
 After completing this project, I have strengthened my hands-on skills in:
 1. Deploying and maintaining containerized web applications (osTicket + MariaDB) on Linux
